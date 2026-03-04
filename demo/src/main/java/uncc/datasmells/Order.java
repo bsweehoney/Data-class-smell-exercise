@@ -4,22 +4,34 @@ import java.util.List;
 
 public class Order {
 
-    private String orderId;
-    private Customer customer;
-    private List<Product> products;
+    private final String orderId;
+    private final Customer customer;
+    private final List<Product> products;
 
-    public Order(String orderId, Customer customer, List<Product> products) {
+    public Order(final String orderId,
+                 final Customer customer,
+                 final List<Product> products) {
         this.orderId = orderId;
         this.customer = customer;
         this.products = products;
     }
 
     public String getOrderId() { return orderId; }
-    public void setOrderId(String orderId) { this.orderId = orderId; }
-
     public Customer getCustomer() { return customer; }
-    public void setCustomer(Customer customer) { this.customer = customer; }
-
     public List<Product> getProducts() { return products; }
-    public void setProducts(List<Product> products) { this.products = products; }
+
+    public double calculateTotalWithTax(final double taxRate) {
+        return products.stream()
+                .mapToDouble(product -> product.getPriceWithTax(taxRate))
+                .sum();
+    }
+
+    public void printSummary() {
+        System.out.println("Order ID: " + orderId);
+        System.out.println("Customer: " + customer.getName());
+
+        products.forEach(product ->
+                System.out.println("- " + product.getName() +
+                        " $" + product.getPrice()));
+    }
 }

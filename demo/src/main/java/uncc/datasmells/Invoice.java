@@ -2,47 +2,30 @@ package uncc.datasmells;
 
 public class Invoice {
 
-    private String invoiceId;
-    private Order order;
-    private double taxRate;
-    private double discount;
+    private final String invoiceId;
+    private final Order order;
+    private final double taxRate;
+    private final double discount;
 
-    public Invoice(String invoiceId, Order order, double taxRate, double discount) {
+    public Invoice(final String invoiceId,
+                   final Order order,
+                   final double taxRate,
+                   final double discount) {
         this.invoiceId = invoiceId;
         this.order = order;
         this.taxRate = taxRate;
         this.discount = discount;
     }
 
-    public String getInvoiceId() {
-        return invoiceId;
+    public String getInvoiceId() { return invoiceId; }
+
+    public double calculateFinalAmount() {
+        double totalWithTax = order.calculateTotalWithTax(taxRate);
+        return totalWithTax - discount;
     }
 
-    public void setInvoiceId(String invoiceId) {
-        this.invoiceId = invoiceId;
-    }
-
-    public Order getOrder() {
-        return order;
-    }
-
-    public void setOrder(Order order) {
-        this.order = order;
-    }
-
-    public double getTaxRate() {
-        return taxRate;
-    }
-
-    public void setTaxRate(double taxRate) {
-        this.taxRate = taxRate;
-    }
-
-    public double getDiscount() {
-        return discount;
-    }
-
-    public void setDiscount(double discount) {
-        this.discount = discount;
+    public void printSummary() {
+        System.out.println("\nINVOICE ID: " + invoiceId);
+        System.out.println("Final Amount (with tax & discount): $" + calculateFinalAmount());
     }
 }
