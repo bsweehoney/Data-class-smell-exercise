@@ -2,22 +2,17 @@ package uncc.datasmells;
 
 public class Customer {
 
-    private String id;
-    private String name;
-    private String email;
+    private final String customerId;
+    private final String name;
+    private final String email;
 
-    public Customer(String id, String name, String email) {
-        this.id = id;
+    public Customer(final String customerId, final String name, final String email) {
+        this.customerId = customerId;
         this.name = name;
         this.email = email;
     }
 
-    public String getId() { return id; }
-    public void setId(String id) { this.id = id; }
-
+    public String getCustomerId() { return customerId; }
     public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-
     public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
 }

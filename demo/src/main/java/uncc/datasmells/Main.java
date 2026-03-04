@@ -2,26 +2,30 @@ package uncc.datasmells;
 
 import java.util.Arrays;
 
-public class Main {
+public class Application {
 
-    public static void main(String[] args) {
+    private Application() { }
 
-        Customer customer = new Customer("C001", "Alice", "alice@email.com");
+    public static void main(final String[] args) {
 
-        Product p1 = new Product("P001", "Laptop", 1200.0);
-        Product p2 = new Product("P002", "Mouse", 25.0);
+        final Customer customer =
+                new Customer("C001", "Alice", "alice@email.com");
 
-        Order order = new Order("O1001", customer, Arrays.asList(p1, p2));
+        final Product laptop =
+                new Product("P001", "Laptop", 1200.0);
 
-        Invoice invoice = new Invoice("INV-01", order, 0.10, 50.0);
+        final Product mouse =
+                new Product("P002", "Mouse", 25.0);
 
-        OrderService service = new OrderService();
+        final Order order =
+                new Order("O1001", customer, Arrays.asList(laptop, mouse));
 
-        service.printOrderSummary(order);
+        final Invoice invoice =
+                new Invoice("INV-01", order, 0.10, 50.0);
 
-        double total = service.calculateTotal(order);
-        System.out.println("Order Total: $" + total);
+        order.printSummary();
+        System.out.println("Order Total: $" + order.calculateTotal());
 
-        service.printInvoiceSummary(invoice);
+        invoice.printSummary();
     }
 }
