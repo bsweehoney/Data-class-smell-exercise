@@ -2,47 +2,56 @@ package uncc.datasmells;
 
 public class Invoice {
 
-    private String invoiceId;
-    private Order order;
-    private double taxRate;
-    private double discount;
+    String invoiceId;
+    Order order;
 
-    public Invoice(String invoiceId, Order order, double taxRate, double discount) {
+    TaxPolicy taxPolicy;
+    DiscountPolicy discountPolicy;
+
+    public Invoice(String invoiceId, Order order, TaxPolicy taxPolicy, DiscountPolicy discountPolicy) {
+        Validation.notBlank(invoiceId, "invoice id");
+        Validation.notNull(order, "order");
+        Validation.notNull(taxPolicy, "tax policy");
+        Validation.notNull(discountPolicy, "discount policy");
         this.invoiceId = invoiceId;
         this.order = order;
-        this.taxRate = taxRate;
-        this.discount = discount;
+        this.taxPolicy = taxPolicy;
+        this.discountPolicy = discountPolicy;
     }
 
-    public String getInvoiceId() {
-        return invoiceId;
+
+    public double finalAmount() {
+        double base = order.total();
+        double tax = taxPolicy.taxOn(base);
+        double discount = discountPolicy.discountOn(base);
+        return base + tax - discount;
     }
 
-    public void setInvoiceId(String invoiceId) {
-        this.invoiceId = invoiceId;
+    public double taxAmount() {
+        return taxPolicy.taxOn(order.total());
     }
 
-    public Order getOrder() {
-        return order;
+    public double discountAmount() {
+        return discountPolicy.discountOn(order.total());
     }
 
-    public void setOrder(Order order) {
-        this.order = order;
+    public boolean hasAnyAdjustments() {
+        return taxAmount() != 0.0 || discountAmount() != 0.0;
     }
 
-    public double getTaxRate() {
-        return taxRate;
+    public void changeTaxPolicy(TaxPolicy newPolicy) {
+        Validation.notNull(newPolicy, "tax policy");
+        this.taxPolicy = newPolicy;
     }
 
-    public void setTaxRate(double taxRate) {
-        this.taxRate = taxRate;
+    public void changeDiscountPolicy(DiscountPolicy newPolicy) {
+        Validation.notNull(newPolicy, "discount policy");
+        this.discountPolicy = newPolicy;
     }
 
-    public double getDiscount() {
-        return discount;
-    }
-
-    public void setDiscount(double discount) {
-        this.discount = discount;
+ 
+    public void printSummary() {
+        System.out.println("\nInvoice ID: " + invoiceId);
+        System.out.println("Final Amount (with tax & discount): $" + finalAmount());
     }
 }
