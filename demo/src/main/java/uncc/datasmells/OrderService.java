@@ -19,9 +19,8 @@ public class OrderService {
         System.out.println("Order ID: " + order.getOrderId());
         System.out.println("Customer: " + order.getCustomer().getName());
 
-        order.getProducts().forEach(product ->
-                System.out.println("- " + product.getName() +
-                        " $" + product.getPrice()));
+        order.getProducts().forEach(product -> System.out.println("- " + product.getName() +
+                " $" + product.getPrice()));
     }
 
     public void printInvoiceSummary(Invoice invoice) {

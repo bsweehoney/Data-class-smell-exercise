@@ -9,17 +9,51 @@ public class Order {
     private List<Product> products;
 
     public Order(String orderId, Customer customer, List<Product> products) {
+        if (orderId == null || orderId.isBlank()) {
+            throw new IllegalArgumentException("Order ID cannot be empty");
+        }
+
         this.orderId = orderId;
         this.customer = customer;
         this.products = products;
     }
 
-    public String getOrderId() { return orderId; }
-    public void setOrderId(String orderId) { this.orderId = orderId; }
+    public String getOrderId() {
+        return orderId;
+    }
 
-    public Customer getCustomer() { return customer; }
-    public void setCustomer(Customer customer) { this.customer = customer; }
+    public String getCustomerName() {
+        return customer.getName();
+    }
 
-    public List<Product> getProducts() { return products; }
-    public void setProducts(List<Product> products) { this.products = products; }
+    public double calculateTotal() {
+        double total = 0;
+        for (Product product : products) {
+            total += product.getPrice();
+        }
+        return total;
+    }
+
+    public int getProductCount() {
+        return products.size();
+    }
+
+    public void addProduct(Product product) {
+        products.add(product);
+    }
+
+    public boolean containsProduct(Product product) {
+        return products.contains(product);
+    }
+
+    public boolean isEmpty() {
+        return products.isEmpty();
+    }
+
+    public String generateSummary() {
+        return "Order " + orderId +
+                " for " + customer.getName() +
+                " contains " + getProductCount() +
+                " products. Total: $" + calculateTotal();
+    }
 }
